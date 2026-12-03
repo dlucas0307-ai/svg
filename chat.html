@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content=".dot">
+  <title>.dot - Chat</title>
+  <link rel="icon" type="image/png" href="/main/favicon.ico">
+  <link href="/main/css/style.css" rel="stylesheet" type="text/css">
+  <link href="/main/css/nav.css" rel="stylesheet" type="text/css">
+  <link href="/main/css/launcher.css" rel="stylesheet" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="/main/js/preferences.js"></script>
+</head>
+<body>
+  <navbar class="navbar">
+    <div class="title"><a href="/main.html"><img src="/main/favicon.ico" alt=".dot">&nbsp;.dot</a></div>
+    <div class="pages">
+      <ul>
+        <li><a href="/apps.html" id="pageHover"><img class="nav-icon" src="/main/img/apps-button.png" alt="">Apps</a></li>
+        <li><a href="/main/gams/" id="pageHover"><img class="nav-icon" src="/main/img/game-button.png" alt="">Games</a></li>
+        <li><a href="/settings.html" id="pageHover"><img class="nav-icon" src="/main/img/settings.png" alt="">Settings</a></li>
+        <li><a href="/style.html" id="pageHover"><img class="nav-icon" src="/main/img/styles-button.png" alt="">Appearances</a></li>
+      </ul>
+      <span class="hamburger"><span class="material-icons" id="menuBtn">menu</span></span>
+    </div>
+  </navbar>
+  <main class="chat-page">
+    <div class="chat-layout">
+      <aside class="chat-server-rail" aria-label="Chat spaces">
+        <a class="chat-server-home" href="/chat.html" aria-label=".dot chat">
+          <img src="/main/img/chat-assets/circle.svg" alt="">
+          <span>.dot</span>
+        </a>
+        <span class="chat-rail-divider"></span>
+        <button class="chat-server-active" type="button" aria-label="Public chat server">D</button>
+      </aside>
+      <aside class="chat-channel-sidebar" aria-label="Chat channels">
+        <div class="chat-server-heading">
+          <span>.dot community</span>
+          <img src="/main/img/chat-assets/expand.svg" alt="">
+        </div>
+        <p class="chat-channel-category">TEXT CHANNELS</p>
+        <div class="chat-channel-active" aria-current="page">
+          <span class="chat-channel-hash">#</span>
+          <span>general</span>
+        </div>
+        <div class="chat-user-card">
+          <span class="chat-user-avatar" aria-hidden="true">.d</span>
+          <span><strong id="chatCurrentName">Guest</strong><small>Community member</small></span>
+        </div>
+      </aside>
+      <section class="chat-main" aria-label="Public chat">
+        <header class="chat-header">
+          <h1><span class="chat-channel-hash">#</span> general</h1>
+          <p id="chatStatus" class="launcher-status" role="status" aria-live="polite">Checking Firebase configuration...</p>
+          <button class="chat-refresh" type="button" id="refreshChat" aria-label="Refresh messages" title="Refresh messages">
+            <span class="material-icons" aria-hidden="true">refresh</span>
+          </button>
+        </header>
+        <ol id="chatMessages" class="chat-messages" aria-live="polite"></ol>
+        <form id="chatForm" class="chat-form">
+          <label class="visually-hidden" for="chatName">Display name</label>
+          <input id="chatName" name="displayName" type="text" maxlength="32" autocomplete="nickname" placeholder="Display name" required>
+          <div class="chat-composer">
+            <label class="visually-hidden" for="chatMessage">Message</label>
+            <textarea id="chatMessage" name="message" maxlength="500" rows="2" placeholder="Message #general" required></textarea>
+            <button class="chat-send" type="submit" id="sendChat" aria-label="Send message" title="Send message" disabled>
+              <span class="material-icons" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="/main/js/firebase-config.js"></script>
+  <script src="/main/js/chat.js"></script>
+  <script src="/main/js/ub/nav.js"></script>
+</body>
+</html>

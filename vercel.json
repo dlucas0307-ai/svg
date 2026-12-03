@@ -1,0 +1,15 @@
+{
+    "version": 2,
+    "buildCommand": "npm run build:scramjet",
+    "builds": [{
+        "src": "index.js",
+        "use": "@vercel/node",
+        "config": {
+            "includeFiles": "{*.html,*.js,*.mjs,cdn/**,main/css/**,main/js/**,main/img/**,main/uv/**,main/scramjet-assets/**,main/favicon.ico}"
+        }
+    }],
+    "routes": [{
+        "src": "/(.*)",
+        "dest": "index.js"
+    }]
+}
